@@ -1,0 +1,25 @@
+# Security Policy
+
+## Supported Versions
+
+Only the latest release of this toolkit is actively maintained with security and bug fixes.
+
+| Version | Supported          |
+| ------- | ------------------ |
+|  13.2   | :white_check_mark: |
+| < 13.2  | :x:                |
+
+## Security Architecture & Enterprise Compliance
+
+This project is designed for use in enterprise and air-gapped environments:
+* **Zero Telemetry & Offline Operation:** Neither the PowerShell/Bash scripts nor the `.msi` installer transmit any telemetry, diagnostic data, or system metadata to external servers. All operations execute strictly locally.
+* **Transparent Source Code:** All executable logic is provided as plain-text, human-readable `.ps1` and `.sh` scripts in this repository so security teams can audit the code prior to deployment.
+* **Privilege Requirements:** Requires Local Administrator (Windows) or `root`/`sudo` (Linux) privileges solely to query VSS writers, inspect system services, and read backup logs.
+* **Artifact Verification:** Release binaries (`.msi`) are accompanied by SHA256 checksums (`SHA256SUMS.txt`) to verify file integrity before deployment.
+
+## Reporting a Vulnerability
+
+If you discover a security vulnerability, privilege escalation risk, or unsafe default behavior:
+1. **Do not** open a public GitHub Issue.
+2. Report it privately via GitHub's **Private Vulnerability Reporting** feature under the **Security** tab of this repository.
+3. Include steps to reproduce, affected OS/Veeam versions, and potential impact. We aim to acknowledge reports within 48 hours.
